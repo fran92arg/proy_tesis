@@ -9,7 +9,9 @@ for i=1:length(obj)
     tabla=obj(i).tabla_eventos;
 %     cod;
     for k=1:height(M)
+        % si codigo_obj==codigo del txt
         if obj(i).nombre==string(M.Var1(k))
+            % asigno el valor de DCL a una columna nueva
             obj(i).DC=str2double(string(M.Var3(k)));
         end
     end
@@ -27,4 +29,5 @@ end
 for i=1:length(obj)
     res=[res;obj(i).tabla_eventos];
 end
-writetable(res,'resultados_cba1.xlsx');
+% writetable(res,'resultados_cba1.xlsx');
+
