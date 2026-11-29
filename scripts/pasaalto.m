@@ -20,9 +20,9 @@ for i=1:EEG.nbchan
     eeg_filt_hp(i,:)=filter(Hd,double(EEG.data(i,:))); 
 end
 % [EOF]
-%figure()
-% periodogram(EEG.data(5,:),[],1024,256)
-%  hold on;
-% periodogram(eeg_filt_hp(5,:),[],1024,256)
+figure()
+ periodogram(EEG.data(5,:),[],1024,256)
+  hold on;
+ periodogram(eeg_filt_hp(5,:),[],1024,256)
 EEG.data=eeg_filt_hp;
 EEG=eeg_checkset(EEG);
