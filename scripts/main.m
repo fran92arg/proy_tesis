@@ -21,18 +21,19 @@ datos = dir(fullfile(rutaData, '*.edf')); % con esto cargo los nombres de los .e
 cant_archivos=length(datos);
 codigos = {datos.name}.';
 %%
-archivo_ica = 'C:\tesis\filtrados\ica_todos.mat';
+rutafiltrados = fullfile(raizProy,'Filtrados');
+if ~isfolder(rutafiltrados), mkdir(rutafiltrados); end   % crea la carpeta si no existe
+archivo_ica = fullfile(rutafiltrados,'ica_todos.mat');
 if isfile(archivo_ica), delete(archivo_ica); end     % solo al comienzo de main borro los datos ica pasados
 
 %%
 obj(cant_archivos)=pevocado;
 %N=1;
 %% Cargar los .edf
-for i=1:2
+for i=1:cant_archivos
     obj(i).nombre=datos(i).name(1:end-4);
-    aux=strcat(rutaData,'\');
-    aux=strcat(aux,datos(i).name);
-    EEG = pop_biosig(aux);
+    % 'rmeventchan','on' quita el canal de eventos (canal 22) al cargar
+    EEG = pop_biosig(fullfile(datos(i).folder, datos(i).name), 'rmeventchan','on');
     EEG=eeg_checkset(EEG);%verificar consistencia de la estructura
     f_muestreo=EEG.srate;
     %% butterworth pasaalto
@@ -53,13 +54,20 @@ for i=1:2
     rutafiltrados= fullfile(raizProy,'Filtrados');
     % outputFile = fullfile('C:\EEGData\Exports', 'my_exported_data.bdf');
     ruta_guarda_filtrado = fullfile(rutafiltrados, aux);
-    EEG=ICA(EEG,datos(i).name(1:end-4)); 
+    [EEG, ica] = ICA(EEG,datos(i).name(1:end-4));
     nombre = matlab.lang.makeValidName(ica.codigo);      % código válido como nombre de variable
+%     nombre = matlab.lang.makeValidName(ica.codigo);      % código válido como nombre de variable
 %     if isfile(archivo_ica) && ismember(nombre, who('-file', archivo_ica))
 %         error('Ya existe una ICA guardada con el código "%s"; usá un código distinto.', nombre);
 %     end
+    S = struct();
     S.(nombre) = ica;
-    save(archivo_ica, '-struct', 'S', '-append');        % '-append' crea el archivo si no existe
+    % la primera vez el archivo no existe: se crea sin '-append'; después se agrega
+    if isfile(archivo_ica)
+        save(archivo_ica, '-struct', 'S', '-append');
+    else
+        save(archivo_ica, '-struct', 'S');
+    end
     clear S
     % Save EEG to BDF format using pop_writeeeg
     try
