@@ -1,5 +1,5 @@
 function [EEG, ica] = ICA(EEG, codigo)
-% ICA  Corre ICA (runica extendido), clasifica los componentes con ICLabel y
+% ICA  Corre ICA (Infomax estándar: runica con 'extended',0), clasifica los componentes con ICLabel y
 % rechaza los componentes de artefacto. No guarda archivos: devuelve todo.
 %
 % Entradas:
@@ -31,7 +31,6 @@ for i = 1:nComp
     EEG.componentes(i).id=i;
     EEG.componentes(i).categoria=categorias{indiceMax};
     EEG.componentes(i).porcentaje=porcentajeMax*100;
-    EEG.componentes(i).tiempo=EEG.icaact(i,:);
 end
 % %% gráficos de los componentes (con slider temporal)
 % compPorFigura = 12;
@@ -86,10 +85,12 @@ ica.rechazados    = rechazar;                        % componentes eliminados
 ica.antes.icaweights = EEG.icaweights;               % pesos de separación [componentes x canales]
 ica.antes.icasphere  = EEG.icasphere;                % matriz de blanqueo [canales x canales]
 ica.antes.icawinv    = EEG.icawinv;                  % topografías (inversa de weights*sphere)
-ica.antes.icaact     = EEG.icaact;                   % activaciones [componentes x muestras]
+% las activaciones no se guardan: se recalculan como icaweights*icasphere*datos
 %% remoción de componentes
-EEG = pop_subcomp(EEG, rechazar, 0);
-EEG = eeg_checkset(EEG);
+if ~isempty(rechazar)                                   % pop_subcomp falla con una lista vacia
+    EEG = pop_subcomp(EEG, rechazar, 0);
+    EEG = eeg_checkset(EEG);
+end
 %% ICA DESPUÉS de remover componentes (lo que queda en EEG)
 ica.despues.icaweights = EEG.icaweights;
 ica.despues.icasphere  = EEG.icasphere;
