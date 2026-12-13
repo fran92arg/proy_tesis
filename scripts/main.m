@@ -31,7 +31,7 @@ obj(cant_archivos)=pevocado;
 eeg_preproc(cant_archivos)=datos_eeg;   % matriz completa [eventos x muestras x 21 canales]
 %N=1;
 %% Cargar los .edf
-for i=1:1
+for i=1:cant_archivos
     obj(i).codigo=datos(i).name(1:end-4);
     % 'rmeventchan','on' quita el canal de eventos (canal 22) al cargar
     EEG = pop_biosig(fullfile(datos(i).folder, datos(i).name), 'rmeventchan','on');

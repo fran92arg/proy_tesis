@@ -20,7 +20,7 @@ EEG=pop_chanedit(EEG,'lookup',elcFile);
 assert(all(~cellfun(@isempty,{EEG.chanlocs.theta})), 'Canales sin coordenadas');
 %% ICA y clasificación
 rng(semilla, 'twister');                                % se fija justo antes de runica (rndreset off); 'twister' evita el error del generador legacy
-EEG = pop_runica(EEG, 'icatype', 'runica','rndreset','off','extended',0);
+EEG = pop_runica(EEG, 'icatype', 'runica','rndreset','off','extended',0,'verbose','off');
 EEG=pop_iclabel(EEG,'default'); %probabilidad de cada componente
 categorias = {'Cerebro (Brain)', 'Músculo (Muscle)', 'Ojos (Eye)', 'Corazón (Heart)', 'Línea Eléctrica', 'Canal Malo', 'Ruido de Fondo'};
 EEG=eeg_checkset(EEG,'ica');
