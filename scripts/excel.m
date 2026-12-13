@@ -34,4 +34,4 @@ for i=1:length(obj)
     if height(obj(i).tabla_eventos)==0, continue, end
     res=[res;obj(i).tabla_eventos];
 end
-% writetable(res,'resultados_cba1.xlsx');
+writetable(res,'resultados_cba.xlsx');

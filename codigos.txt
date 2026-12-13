@@ -40,7 +40,7 @@ DAN12122026008	Castillo Daniel Ángel	0
 DEL12122026007	Corzo Delia	0.5
 DOM12122026018	Domingo Ricardo Yanez	0
 ELE12122026011	Monjes Elena	0
-EST12122026004  Castellano Estela	0.5
+EST12122026004 	Castellano Estela	0.5
 FAN12122026016	Savid Fanny	0.5
 GLA12122026014	Robledo Gladys	0.5
 JOS12122026009	López José	1
