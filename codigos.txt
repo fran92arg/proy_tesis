@@ -1,4 +1,4 @@
-LEO01061951001	Ramos M leonel	0.5
+LEO01061951001	Ramos M Leonel	0.5
 JUA01011966002	Gimenez Juan	0
 FAB01011966003	Gimenez Fabio	0.5
 ORL20041952004	Bustos Orlando	0.5
@@ -21,3 +21,34 @@ JOS04121955020	Unterholzner José Luis	-1
 OLG13111951021	Ríos Olga Beatriz	0.5
 LAU31081954022	Martinez Laura del valle	0.5
 BET12121963023	Gurreonero Betty	-1
+HEC24081955024	Farias Hector	1	
+MAR23121656025	Toledo Marta Elena	0.5	
+DOM06091954026	Heredia Domingo	1
+NOR19021956027	Busso Norma	0.5
+GRA04081953030	Lachini Graciela	0
+CAR10101943031	Allende Carlos	-1
+OLG23121957032	Mansilla Olga	0.5
+BEN28031958033	Arevalo Benito	0.5
+JUA05121960034	Moreno Juan Alberto	0
+MAR03041960035	Peralta Marta del Valle	0.5
+MAR21031951036	Dominguez María Luisa	1
+FLO11061956038	Francisquetti Florentino	1
+VIC27081953039	Robledo Victoria Maria	0.5
+ADR12122026002	Álvarez Adriana	0
+CRI12122026010	Mola Cristina	0
+DAN12122026008	Castillo Daniel Ángel	0
+DEL12122026007	Corzo Delia	0.5
+DOM12122026018	Domingo Ricardo Yanez	0
+ELE12122026011	Monjes Elena	0
+EST12122026004  Castellano Estela	0.5
+FAN12122026016	Savid Fanny	0.5
+GLA12122026014	Robledo Gladys	0.5
+JOS12122026009	López José	1
+LIL12122026006	Cendali Liliana	0
+MAB12122026001	Acosta Mabel	0
+MAR12122026005	Castro Marisa	0
+MAR12122026013	Peveraro María	0
+MAX12122026017	Strombolo Máximo	0
+OLG12122026015	Olga Beatriz Rubio	0.5
+RUB12122026003	Baghin Rubén	1
+TER12122026012	Moyano Teresa	0
