@@ -15,3 +15,5 @@ result/resultados_cba1.xlsx
 result/objetos.mat
 result/objetos.mat
 *.mat
+*.onetoc2
+*.one
